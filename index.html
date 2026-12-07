@@ -24,6 +24,16 @@
   --accent-ink:#ffffff;
   --bubble:rgba(180,120,20,.16);
   --danger:#c92a2a;
+  /* 酒神榜战报面板（两种主题下均为深色引爆室风格） */
+  --war-bg:#160f06;
+  --war-surface:#221609;
+  --war-ink:#f4e8d4;
+  --war-muted:#a8906c;
+  --war-line:#3d2c15;
+  --war-alert:#ff5a1f;
+  --war-gold:#ffd54a;
+  --war-silver:#d7dee6;
+  --war-bronze:#d29a6b;
   --font-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
   --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   color-scheme:light;
@@ -166,6 +176,77 @@ input,select{font-family:inherit;font-size:16px;color:var(--ink)}
 .hist .h-del{border:none;background:none;color:var(--tick);font-size:12px;padding:4px 6px;border-radius:6px;white-space:nowrap}
 .hist .h-del.armed{color:var(--danger);font-weight:700}
 
+/* 标签页 */
+.tabs{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.tabs a{flex:1;text-align:center;padding:7px 0;border-radius:8px;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600}
+.tabs a.active{background:var(--accent-soft);color:var(--accent)}
+
+/* 酒神排行榜 */
+.board{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.board-row{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;color:var(--ink)}
+.board-row.me{border-color:var(--accent);background:var(--accent-soft)}
+.board .rank{font-family:var(--font-mono);font-weight:700;color:var(--muted);width:22px;text-align:center;flex:none}
+.board-row.me .rank{color:var(--accent)}
+.board .b-name{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.board .b-name small{display:block;font-weight:400;font-size:11px;color:var(--muted);font-family:var(--font-mono)}
+.board .b-val{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);white-space:nowrap}
+.board .b-val small{display:block;font-weight:400;font-size:10px;color:var(--muted);text-align:right}
+
+/* 酒神榜·引爆室战报面板 */
+.board-card{background:var(--war-bg);border-color:var(--war-line);overflow:hidden}
+.board-card::before{
+  content:"";display:block;height:6px;margin:-16px -16px 12px;
+  background:repeating-linear-gradient(-45deg,var(--war-alert) 0 12px,var(--war-bg) 12px 24px);
+}
+.board-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.board-head h2{color:var(--war-ink);display:flex;align-items:center;gap:7px}
+.war-ic{fill:var(--war-alert);font-size:18px}
+.war-chip{background:var(--war-surface);border-color:var(--war-line);color:var(--war-ink)}
+.board-slogan{margin:0;color:var(--war-alert);font-weight:800;font-size:17px;letter-spacing:.08em}
+.war-hint{color:var(--war-muted)}
+.board-card .board-row{background:var(--war-surface);border-color:var(--war-line);color:var(--war-ink)}
+.board-card .board .rank{color:var(--war-muted)}
+.board-card .b-name{color:var(--war-ink)}
+.board-card .b-name small{color:var(--war-muted)}
+.board-card .b-val{color:var(--war-alert)}
+.board-card .b-val small{color:var(--war-muted)}
+.board-card .board-row.me{border-color:var(--war-alert);background:#2a1a0c}
+/* 冠亚季军 */
+.medal{
+  width:26px;height:26px;border-radius:50%;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-weight:700;font-size:13px;color:#241a08;
+}
+.board-row.r1{border-color:var(--war-gold);box-shadow:0 0 16px rgba(255,213,74,.20);padding:14px 12px}
+.board-row.r2{border-color:var(--war-silver)}
+.board-row.r3{border-color:var(--war-bronze)}
+.r1 .medal{background:linear-gradient(145deg,#ffe89a,var(--war-gold) 55%,#c99b1f)}
+.r2 .medal{background:linear-gradient(145deg,#f4f8fb,var(--war-silver) 55%,#93a1ad);color:#20262c}
+.r3 .medal{background:linear-gradient(145deg,#ecc49c,var(--war-bronze) 55%,#96603a);color:#2b1608}
+.r1 .b-name{font-size:17px}
+.r1 .b-val{font-size:18px}
+.crown{width:16px;height:16px;fill:var(--war-gold);vertical-align:-2px;margin-right:2px}
+.tag{font-size:10px;padding:2px 7px;border-radius:999px;font-weight:700;letter-spacing:.08em;flex:none}
+.r1 .tag{background:var(--war-gold);color:#241a08}
+.r2 .tag{background:var(--war-silver);color:#20262c}
+.r3 .tag{background:var(--war-bronze);color:#2b1608}
+@keyframes war-pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,213,74,.45)}
+  50%{box-shadow:0 0 0 7px rgba(255,213,74,0)}
+}
+@media (prefers-reduced-motion: no-preference){
+  .r1 .medal{animation:war-pulse 1.6s infinite}
+}
+.upload{width:100%}
+
+/* 重名确认弹框 */
+.modal{position:fixed;inset:0;z-index:30;background:rgba(30,20,5,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:340px;width:100%;display:flex;flex-direction:column;gap:12px}
+.modal-card h3{font-size:16px}
+.modal-card p{margin:0;font-size:13px;color:var(--muted)}
+.modal-btns{display:flex;gap:8px}
+.modal-btns button{flex:1}
+
 /* 创建单位 */
 .create-form{display:flex;gap:8px}
 .create-form input{
@@ -199,6 +280,9 @@ footer p{margin:0}
     <circle cx="8.6" cy="13.6" r="1" fill="var(--foam)"/>
     <circle cx="12.2" cy="16.4" r="1.2" fill="var(--foam)"/>
   </symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24">
+    <path d="M3 19h18l1-10-5.5 4L12 6l-4.5 7L2 9Z"/>
+  </symbol>
 </svg>
 
 <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -214,6 +298,11 @@ footer p{margin:0}
       <select id="unitSelect"></select>
     </div>
   </header>
+
+  <nav class="tabs" id="tabs" hidden>
+    <a href="#record" id="tabRecord">记录</a>
+    <a href="#board" id="tabBoard">酒神排行榜</a>
+  </nav>
 
   <p class="warn" id="storageWarn" hidden>当前浏览器无法保存数据（可能处于隐私模式），记录仅在本次页面会话内有效。</p>
 
@@ -240,10 +329,11 @@ footer p{margin:0}
       <div class="readout-sub" id="roSub">尚未记录</div>
       <svg class="meter" id="meter" viewBox="0 0 320 80" role="img" aria-label="酒精刻度尺"></svg>
       <div class="readout-cert" id="roCert"></div>
+      <button type="button" class="primary upload" id="uploadBtn" hidden>上传酒神排行榜</button>
     </section>
 
     <section class="card">
-      <h2>记录这一次</h2>
+      <h2>计算氢弹值</h2>
       <div class="presets" id="presets"></div>
       <div class="rows" id="drinkRows"></div>
       <button type="button" class="add-row" id="addRow">＋ 加一杯</button>
@@ -251,7 +341,7 @@ footer p{margin:0}
         <span>合计 <b id="formGrams">0</b> g 纯酒精</span>
         <span>≈ <b class="tb" id="formBombs">0.00</b> 氢弹</span>
       </div>
-      <button type="button" class="primary" id="saveBtn" disabled>记录这一次</button>
+      <button type="button" class="primary" id="saveBtn" disabled>计算氢弹值</button>
       <p class="hint">纯酒精 (g) = 容量 ml × 度数 % × 0.8；保存后单位值更新为本次合计。</p>
     </section>
 
@@ -262,11 +352,34 @@ footer p{margin:0}
     </section>
   </main>
 
+  <main id="viewBoard" hidden style="display:flex;flex-direction:column;gap:14px">
+    <section class="card board-card">
+      <div class="board-head">
+        <h2><svg class="ic war-ic" aria-hidden="true"><use href="#i-burst"/></svg>酒神排行榜</h2>
+        <button type="button" class="chip war-chip" id="boardRefresh">刷新</button>
+      </div>
+      <p class="board-slogan">你有几氢？</p>
+      <ol class="board" id="board"></ol>
+      <p class="hint war-hint" id="boardState" hidden></p>
+    </section>
+  </main>
+
   <footer>
     <p>标准单位：1 氢弹 = 75 g 纯酒精 · 换算按乙醇密度 0.8 g/ml</p>
     <p>约等于 4 杯 473ml 的 5 度拉格啤酒</p>
     <p>过量饮酒有害健康 · 喝酒不开车</p>
   </footer>
+</div>
+
+<div class="modal" id="dupModal" hidden role="dialog" aria-modal="true" aria-labelledby="dupTitle">
+  <div class="modal-card">
+    <h3 id="dupTitle">单位名已存在</h3>
+    <p id="dupMsg"></p>
+    <div class="modal-btns">
+      <button type="button" class="ghost" id="dupCancel">取消，返回改名</button>
+      <button type="button" class="primary" id="dupOk">切换到该单位</button>
+    </div>
+  </div>
 </div>
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
@@ -279,6 +392,48 @@ var PRESETS = [
   {label:"啤酒", abv:5}, {label:"红酒", abv:13}, {label:"白酒", abv:52},
   {label:"威士忌", abv:40}, {label:"清酒", abv:15}
 ];
+
+/* ---------- Supabase 后端配置 ---------- */
+var SUPABASE_URL = "https://godoraehvmptfygtytkw.supabase.co";
+var SUPABASE_ANON_KEY = "sb_publishable_-MMZheoIgQpuGf2sSt19sA_SWznZ3G6";
+function backendReady(){ return !!(SUPABASE_URL && SUPABASE_ANON_KEY); }
+
+function sb(path, opts){
+  opts = opts || {};
+  var headers = {
+    "apikey": SUPABASE_ANON_KEY,
+    "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+    "Content-Type": "application/json"
+  };
+  if(opts.prefer) headers["Prefer"] = opts.prefer;
+  return fetch(SUPABASE_URL + "/rest/v1/" + path, {
+    method: opts.method || "GET",
+    headers: headers,
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  }).then(function(res){
+    if(!res.ok){
+      return res.json().catch(function(){ return {}; }).then(function(e){
+        var err = new Error(e.message || ("HTTP " + res.status));
+        err.status = res.status; err.code = e.code;
+        throw err;
+      });
+    }
+    if(res.status === 204) return null;
+    return res.json();
+  });
+}
+function apiFindUnit(name){
+  return sb("units?name=ilike." + encodeURIComponent(name) + "&select=id,name,grams,updated_at");
+}
+function apiCreateUnit(name, grams){
+  return sb("units", {method:"POST", prefer:"return=representation", body:{name:name, grams:grams == null ? null : grams}});
+}
+function apiUpload(name, grams){
+  return sb("units?name=eq." + encodeURIComponent(name), {method:"PATCH", prefer:"return=representation", body:{grams:grams}});
+}
+function apiBoard(){
+  return sb("units?select=name,grams,updated_at&grams=not.is.null&order=grams.desc.nullslast");
+}
 
 var state = {units:[], sessions:[], activeUnitId:null};
 var storageOK = true;
@@ -369,6 +524,7 @@ function renderUnitSelect(){
   var sel = $("#unitSelect");
   var has = state.units.length > 0;
   $("#unitSwitch").hidden = !has;
+  $("#tabs").hidden = !has;
   if(!has){ sel.innerHTML = ""; return; }
   sel.innerHTML = state.units.map(function(u){
     return '<option value="'+u.id+'"'+(u.id===state.activeUnitId?' selected':'')+'>'+esc(u.name)+'</option>';
@@ -386,6 +542,61 @@ function renderReadout(){
     : "尚未记录 · 单位值 = 最近一次记录的酒精量";
   $("#roCert").textContent = "单位编号 " + u.id.toUpperCase() + " · 检定方式：实测记录 · 共 " + (u.sessionCount||0) + " 次";
   renderMeter(has ? u.currentGrams : 0);
+  renderUpload();
+}
+
+function renderUpload(){
+  var btn = $("#uploadBtn");
+  var u = activeUnit();
+  var show = backendReady() && u && typeof u.currentGrams === "number" && u.currentGrams > 0;
+  btn.hidden = !show;
+  if(!show) return;
+  var done = u.lastUploadedGrams === u.currentGrams;
+  btn.disabled = done;
+  btn.textContent = done
+    ? "已上传 ✓ " + fmtB(u.currentGrams) + " 氢弹"
+    : "上传酒神排行榜（" + fmtB(u.currentGrams) + " 氢弹）";
+}
+
+function loadBoard(){
+  var el = $("#board"), st = $("#boardState");
+  if(!backendReady()){
+    el.innerHTML = "";
+    st.textContent = "后端未配置：在代码顶部填入 anon key 后，这里显示全球酒神榜。";
+    st.hidden = false;
+    return;
+  }
+  st.textContent = "加载中…"; st.hidden = false; el.innerHTML = "";
+  apiBoard().then(function(rows){
+    if(!rows.length){
+      st.textContent = "榜上还没有成绩：记录一次后点「上传酒神排行榜」，第一个上榜。";
+      st.hidden = false;
+      return;
+    }
+    st.hidden = true;
+    var me = activeUnit();
+    el.innerHTML = rows.map(function(r,i){
+      var mine = me && me.name.toLowerCase() === r.name.toLowerCase();
+      var cls = i === 0 ? " r1" : i === 1 ? " r2" : i === 2 ? " r3" : "";
+      var rank = i < 3
+        ? '<span class="medal">' + (i+1) + '</span>'
+        : '<span class="rank">' + (i+1) + '</span>';
+      var tag = i === 0 ? '<span class="tag">冠军</span>'
+        : i === 1 ? '<span class="tag">亚军</span>'
+        : i === 2 ? '<span class="tag">季军</span>' : "";
+      var crown = i === 0 ? '<svg class="crown" aria-hidden="true"><use href="#i-crown"/></svg>' : "";
+      return '<li class="board-row' + cls + (mine ? ' me' : '') + '">' +
+        rank +
+        '<span class="b-name">' + crown + '1 ' + esc(r.name) + (mine ? ' <small>我的单位</small>' : '') + '</span>' +
+        tag +
+        '<span class="b-val">' + fmtB(r.grams) + ' 氢弹' +
+          '<small>' + fmtG(r.grams) + ' g · ' + fmtTime(new Date(r.updated_at).getTime()) + '</small></span>' +
+      '</li>';
+    }).join("");
+  }).catch(function(e){
+    st.textContent = "加载失败：" + e.message + "（点「刷新」重试）";
+    st.hidden = false;
+  });
 }
 
 function renderHistory(){
@@ -409,8 +620,13 @@ function renderHistory(){
 function applyRoute(){
   var has = state.units.length > 0;
   var force = $("#onboard").dataset.force === "1";
+  var board = location.hash === "#board";
   $("#onboard").hidden = has && !force;
-  $("#viewRecord").hidden = !has || force;
+  $("#viewRecord").hidden = !has || force || board;
+  $("#viewBoard").hidden = !has || force || !board;
+  $("#tabRecord").classList.toggle("active", !board);
+  $("#tabBoard").classList.toggle("active", board);
+  if(has && !force && board) loadBoard();
 }
 
 function renderAll(){
@@ -499,18 +715,46 @@ function createUnit(name){
   name = name.trim();
   if(!name){ toast("请先输入单位名"); return; }
   $("#onboard").dataset.force = "";
+  if(!backendReady()){
+    var r0 = createLocal(name, null);
+    toast(r0.existed ? "已有同名单位，已切换到「" + name + "」" : "单位「" + name + "」已创建，开始记录吧");
+    return;
+  }
+  apiFindUnit(name).then(function(rows){
+    if(rows.length){ openDup(rows[0]); return; }
+    return apiCreateUnit(name, null).then(function(){
+      createLocal(name, null);
+      toast("单位「" + name + "」已创建并登记到酒神榜");
+    });
+  }).catch(function(e){
+    toast("后端连接失败：" + e.message);
+  });
+}
+
+function createLocal(name, grams){
   var dup = state.units.find(function(u){ return u.name.toLowerCase() === name.toLowerCase(); });
   if(dup){
     state.activeUnitId = dup.id; save(); renderAll();
-    toast("已有同名单位，已切换到「" + dup.name + "」");
-    return;
+    $("#unitNameInput").value = "";
+    return {unit:dup, existed:true};
   }
-  var u = {id:uid("u"), name:name, currentGrams:null, lastSessionAt:null, sessionCount:0, createdAt:Date.now()};
+  var u = {id:uid("u"), name:name, currentGrams:grams, lastSessionAt:null, sessionCount:0, lastUploadedGrams:grams, createdAt:Date.now()};
   state.units.push(u);
   state.activeUnitId = u.id;
   save(); resetForm(); renderAll();
   $("#unitNameInput").value = "";
-  toast("单位「" + name + "」已创建，开始记录吧");
+  return {unit:u, existed:false};
+}
+
+function openDup(row){
+  var has = typeof row.grams === "number" && row.grams > 0;
+  $("#dupMsg").textContent = "「" + row.name + "」已在酒神榜上" +
+    (has ? "（当前 " + fmtB(row.grams) + " 氢弹）" : "（尚未上传成绩）") +
+    "。点「切换到该单位」将沿用这个名字，之后你上传的成绩会覆盖它榜上的值；点「取消」返回修改名字。";
+  var m = $("#dupModal");
+  m.dataset.name = row.name;
+  m.dataset.grams = has ? String(row.grams) : "";
+  m.hidden = false;
 }
 
 function showOnboard(force){
@@ -564,6 +808,37 @@ $("#history").addEventListener("click", function(e){
   b.classList.add("armed"); b.textContent = "确认?";
   setTimeout(function(){ b.classList.remove("armed"); b.textContent = "删除"; }, 2500);
 });
+$("#uploadBtn").addEventListener("click", function(){
+  var u = activeUnit();
+  if(!u || !(typeof u.currentGrams === "number" && u.currentGrams > 0)) return;
+  var btn = this, g = u.currentGrams;
+  btn.disabled = true; btn.textContent = "上传中…";
+  apiUpload(u.name, g).then(function(rows){
+    if(!rows || !rows.length){ return apiCreateUnit(u.name, g); }
+    return rows;
+  }).then(function(){
+    u.lastUploadedGrams = g; save(); renderReadout();
+    toast("已上传：1 " + u.name + " = " + fmtB(g) + " 氢弹，酒神榜已更新");
+    if(location.hash === "#board") loadBoard();
+  }).catch(function(e){
+    toast("上传失败：" + e.message);
+    renderUpload();
+  });
+});
+$("#dupOk").addEventListener("click", function(){
+  var m = $("#dupModal");
+  var g = m.dataset.grams === "" ? null : parseFloat(m.dataset.grams);
+  m.hidden = true;
+  createLocal(m.dataset.name, g);
+  toast("已切换到「" + m.dataset.name + "」");
+});
+$("#dupCancel").addEventListener("click", function(){
+  $("#dupModal").hidden = true;
+  $("#unitNameInput").focus();
+});
+$("#boardRefresh").addEventListener("click", loadBoard);
+window.addEventListener("hashchange", applyRoute);
+
 /* ---------- 启动 ---------- */
 load();
 if(!storageOK) $("#storageWarn").hidden = false;
